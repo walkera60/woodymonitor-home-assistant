@@ -27,11 +27,30 @@ Home Assistant integration for Woody Monitor pellet burner systems.
 
 Example:
 
-http://192.168.50.24:8080
+```
+http://<woody-monitor-host>:8080
+```
 
 ## Requirements
 
 A running Woody Monitor installation reachable from Home Assistant.
+
+## Optional silo forecast model
+
+The read-only example in [examples/pellet_weather_model.py](examples/pellet_weather_model.py) estimates daily pellet use from Home Assistant long-term statistics, detects refill events, compares complete between-refill cycles, smooths recent consumption, and applies weather as a secondary adjustment. Forecast state is written atomically to the configured model-state file so it survives restarts.
+
+Configure these environment variables for the Home Assistant host before running it:
+
+- `HA_RECORDER_DB`: recorder SQLite database path
+- `PELLET_MODEL_PATH`: persistent JSON model-state path
+- `PELLET_TOTAL_ENTITY`: cumulative pellet-feeder total (kg)
+- `PELLET_TEMPERATURE_ENTITY`: local outdoor temperature
+- `PELLET_WIND_ENTITY`: local wind speed
+- `PELLET_WEATHER_ENTITY`: Home Assistant weather entity used to calibrate forecast wind
+- `PELLET_LEVEL_ENTITY`: current silo-content entity (kg)
+- `HA_TIME_ZONE`: IANA time-zone name
+
+Pass the weather forecast JSON with `--payload`; use `--train` to force a model refit. The JSON state file contains the installation's refill history and consumption-derived statistics; keep it private and out of version control. The script opens Recorder in read-only mode and does not send controller commands.
 
 ## Safety
 
