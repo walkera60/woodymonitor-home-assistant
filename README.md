@@ -48,6 +48,7 @@ Configure these environment variables for the Home Assistant host before running
 - `PELLET_WIND_ENTITY`: local wind speed
 - `PELLET_WEATHER_ENTITY`: Home Assistant weather entity used to calibrate forecast wind
 - `PELLET_LEVEL_ENTITY`: current silo-content entity (kg)
+- `PELLET_SILO_CAPACITY_KG`: silo capacity (kg)
 - `HA_TIME_ZONE`: IANA time-zone name
 
 Pass the weather forecast JSON with `--payload`; use `--train` to force a model refit. The JSON state file contains the installation's refill history and consumption-derived statistics; keep it private and out of version control. The script opens Recorder in read-only mode and does not send controller commands.

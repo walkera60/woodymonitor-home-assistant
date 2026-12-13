@@ -320,7 +320,7 @@ def recent_consumption_profile(db, now):
 
 
 def silo_history(db, now, model, capacity=None):
-    capacity = capacity or float(os.environ.get('PELLET_SILO_CAPACITY_KG', '215'))
+    capacity = capacity or float(os.environ['PELLET_SILO_CAPACITY_KG'])
     """Record reliable consumption intervals between successive refills.
 
     Residual stock at each refill is included in the level balance; cumulative
@@ -568,7 +568,8 @@ def main():
         'PELLET_TOTAL_ENTITY': 'cumulative feeder entity ID',
         'PELLET_TEMPERATURE_ENTITY': 'temperature entity ID',
         'PELLET_WIND_ENTITY': 'wind entity ID', 'PELLET_WEATHER_ENTITY': 'weather entity ID',
-        'PELLET_LEVEL_ENTITY': 'silo level entity ID', 'HA_TIME_ZONE': 'IANA time zone'
+        'PELLET_LEVEL_ENTITY': 'silo level entity ID', 'PELLET_SILO_CAPACITY_KG': 'silo capacity in kg',
+        'HA_TIME_ZONE': 'IANA time zone'
     }
     missing = [key for key in required if not os.environ.get(key)]
     if missing:
