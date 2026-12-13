@@ -451,6 +451,8 @@ def forecast(model, payload, now):
                weather_factor=1.0, daily_kg=None, effective_kg_day=None, near_term_daily_kg=None)
     remaining = out['remaining_kg']
     base = number(model.get('historical_base_kg_day')) or number(model.get('fallback_kg_day'))
+    if base is None:
+        base = number(os.environ.get('PELLET_INITIAL_BASELINE_KG_DAY'))
     if base is None or base <= .01:
         out.update(days=None, status='unavailable', reason='no_historical_consumption_baseline')
         return out

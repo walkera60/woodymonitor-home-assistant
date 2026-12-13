@@ -6,7 +6,7 @@ from homeassistant import config_entries
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import WoodyMonitorApi, WoodyMonitorApiError
-from .const import CONF_URL, DEFAULT_URL, DOMAIN
+from .const import CONF_URL, DOMAIN
 
 
 class WoodyMonitorConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -34,8 +34,6 @@ class WoodyMonitorConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema(
-                {vol.Required(CONF_URL, default=DEFAULT_URL): str}
-            ),
+            data_schema=vol.Schema({vol.Required(CONF_URL): str}),
             errors=errors,
         )
